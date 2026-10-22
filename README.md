@@ -357,7 +357,7 @@ if ($timestamp !== false) {
 }
 ```
 
-Note that `$timestamp` is either `false` (if the key is invalid or has been used before) or the provided key's unix timestamp divided by the key regeneration period of 30 seconds.
+Note that `$timestamp` is either `false` (if the key is invalid or has been used before) or the provided key's unix timestamp divided by the key regeneration period of 30 seconds. This is also true on first use, when `$user->google2fa_ts` is `null`: an integer is always returned, never `true`. Store it in a nullable integer column.
 
 ## Using a Bigger and Prefixing the Secret Key
 

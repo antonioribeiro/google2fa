@@ -223,7 +223,8 @@ class Google2FATest extends TestCase
                 null /// first time user gets in
             )
         ); // 26213400
-        $this->assertTrue(
+        $this->assertSame(
+            26213400,
             $this->google2fa->verifyKeyNewer(
                 Constants::SECRET,
                 '512396',
@@ -250,7 +251,7 @@ class Google2FATest extends TestCase
                 26213400
             )
         ); // 26213401
-        $this->assertEquals(
+        $this->assertSame(
             26213402,
             $this->google2fa->verifyKeyNewer(
                 Constants::SECRET,
@@ -270,7 +271,7 @@ class Google2FATest extends TestCase
             )
         ); // 26213403
 
-        $this->assertEquals(
+        $this->assertSame(
             26213400,
             $this->google2fa->verifyKeyNewer(
                 Constants::SECRET,
@@ -280,7 +281,7 @@ class Google2FATest extends TestCase
                 26213400
             )
         ); // 26213400
-        $this->assertEquals(
+        $this->assertSame(
             26213401,
             $this->google2fa->verifyKeyNewer(
                 Constants::SECRET,
@@ -290,7 +291,7 @@ class Google2FATest extends TestCase
                 26213400
             )
         ); // 26213401
-        $this->assertEquals(
+        $this->assertSame(
             26213402,
             $this->google2fa->verifyKeyNewer(
                 Constants::SECRET,
@@ -449,7 +450,7 @@ class Google2FATest extends TestCase
                 26213400
             )
         ); // 26213401
-        $this->assertEquals(
+        $this->assertSame(
             26213402,
             $this->google2fa->verifyKeyNewer(
                 Constants::SECRET,
@@ -469,7 +470,7 @@ class Google2FATest extends TestCase
             )
         ); // 26213403
 
-        $this->assertEquals(
+        $this->assertSame(
             26213400,
             $this->google2fa->verifyKeyNewer(
                 Constants::SECRET,
@@ -479,7 +480,7 @@ class Google2FATest extends TestCase
                 26213400
             )
         ); // 26213400
-        $this->assertEquals(
+        $this->assertSame(
             26213401,
             $this->google2fa->verifyKeyNewer(
                 Constants::SECRET,
@@ -489,7 +490,7 @@ class Google2FATest extends TestCase
                 26213400
             )
         ); // 26213401
-        $this->assertEquals(
+        $this->assertSame(
             26213402,
             $this->google2fa->verifyKeyNewer(
                 Constants::SECRET,
@@ -598,7 +599,7 @@ class Google2FATest extends TestCase
                 26213400
             )
         ); // 26213401
-        $this->assertEquals(
+        $this->assertSame(
             26213402,
             $this->google2fa->verifyKeyNewer(
                 Constants::SECRET,
@@ -618,7 +619,7 @@ class Google2FATest extends TestCase
             )
         ); // 26213403
 
-        $this->assertEquals(
+        $this->assertSame(
             26213400,
             $this->google2fa->verifyKeyNewer(
                 Constants::SECRET,
@@ -628,7 +629,7 @@ class Google2FATest extends TestCase
                 26213400
             )
         ); // 26213400
-        $this->assertEquals(
+        $this->assertSame(
             26213401,
             $this->google2fa->verifyKeyNewer(
                 Constants::SECRET,
@@ -638,7 +639,7 @@ class Google2FATest extends TestCase
                 26213400
             )
         ); // 26213401
-        $this->assertEquals(
+        $this->assertSame(
             26213402,
             $this->google2fa->verifyKeyNewer(
                 Constants::SECRET,

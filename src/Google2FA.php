@@ -495,7 +495,7 @@ class Google2FA
      * @throws \PragmaRX\Google2FA\Exceptions\InvalidCharactersException
      * @throws \PragmaRX\Google2FA\Exceptions\IncompatibleWithGoogleAuthenticatorException
      *
-     * @return bool|int
+     * @return bool|int The matched counter (persist it), or false
      */
     public function verifyKeyNewer(
         #[\SensitiveParameter]
@@ -506,12 +506,14 @@ class Google2FA
         $window = null,
         $timestamp = null
     ) {
+        // A null seed (first use) must still yield the matched counter, not
+        // `true`, otherwise the persisted value cannot block a replay.
         return $this->verifyKey(
             $secret,
             $key,
             $window,
             $timestamp,
-            $oldTimestamp
+            $oldTimestamp ?? 0
         );
     }
 }
