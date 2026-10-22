@@ -311,6 +311,51 @@ class Google2FATest extends TestCase
         ); // 26213403
     }
 
+    public function testVerifyKeyNewerPreventsReplayOnFirstUse()
+    {
+        // First login: stored timestamp is null
+        $stored = $this->google2fa->verifyKeyNewer(
+            Constants::SECRET,
+            '512396',
+            null,
+            2,
+            26213400
+        );
+
+        $this->assertSame(26213400, $stored);
+
+        // Replaying the same code with what was persisted must fail
+        $this->assertFalse(
+            $this->google2fa->verifyKeyNewer(
+                Constants::SECRET,
+                '512396',
+                $stored,
+                2,
+                26213400
+            )
+        );
+    }
+
+    public function testVerifyKeyNewerRejectsReplayWhenTrueIsPersistedAsInteger()
+    {
+        // (int) true === 1, what an integer column stores today
+        $this->assertFalse(
+            $this->google2fa->verifyKeyNewer(
+                Constants::SECRET,
+                '512396',
+                (int) $this->google2fa->verifyKeyNewer(
+                    Constants::SECRET,
+                    '512396',
+                    null,
+                    2,
+                    26213400
+                ),
+                2,
+                26213400
+            )
+        );
+    }
+
     public function testVerifiesSha256Keys()
     {
         // $ts 26213400 with KEY_REGENERATION 30 seconds is
